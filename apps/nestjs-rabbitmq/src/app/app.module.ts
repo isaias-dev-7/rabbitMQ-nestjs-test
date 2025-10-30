@@ -1,9 +1,26 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { ClientsModule, Transport } from '@nestjs/microservices';
+import { ORDERS_SERVICE_RABBITMQ } from '../constant';
 
 @Module({
-  imports: [],
+  imports: [
+    ClientsModule.register([
+      {
+        name: ORDERS_SERVICE_RABBITMQ,
+        transport: Transport.RMQ,
+        options: {
+          urls: ["amqp://guest:guest@localhost:5672"],
+          queue: "order_queue",
+          queueOptions: {
+            durable: true,
+
+          }
+        }
+      }
+    ])
+ ],
   controllers: [AppController],
   providers: [AppService],
 })

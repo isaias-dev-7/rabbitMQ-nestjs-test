@@ -1,0 +1,1 @@
+export const ORDERS_SERVICE_RABBITMQ = "rabbitmq_orders_service";
